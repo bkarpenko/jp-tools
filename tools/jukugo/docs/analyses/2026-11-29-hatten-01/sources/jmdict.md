@@ -7,4 +7,14 @@
 | `1365980/3` | 進む · すすむ | Godan verb with 'mu' ending, intransitive verb | `to make progress` · `to progress` |
 | `1602360/1` | 広がる、拡がる · ひろがる | Godan verb with 'ru' ending, intransitive verb | `to spread (out)` · `to extend` |
 
+## Толкование в сравнении слов
+
+**№ 5 · 発展**
+
+すすむ。のびる。\
+**EN** `to progress` / `to make progress` [1365980/3] · `to develop` / `to expand` / `to increase` [1358870/6, 伸びる].
+
+
+[日国 第二版, はつ〔字音語素〕](https://japanknowledge.com/psnl/display/?lid=20020362a999JmR8Z6ac)
+
 [Журнал источников](../sources.md) · [Разбор](../report.md)
