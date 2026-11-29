@@ -12,4 +12,14 @@
 | `1578010/1` | 魚 · さかな、うお | noun (common) (futsuumeishi) | `fish` |
 | `1485390/1` | 飛び跳ねる、跳びはねる、飛びはねる、跳び跳ねる、飛跳ねる · とびはねる | Ichidan verb, intransitive verb | `to jump up and down` |
 
+## Толкование в сравнении слов
+
+**溌 без номера · 活溌 → 活発**
+
+魚のとびはねるさま。元気のよいさま。\
+**EN** `the way fish jump up and down` · `a lively or energetic state`.
+
+Оба перевода собраны по частям JMdict. 日国 указывает в 補注 к статье 活発, что это замена написания 活溌.
+[日国 第二版, はつ〔字音語素〕](https://japanknowledge.com/psnl/display/?lid=20020362a999JmR8Z6ac)
+
 [Журнал источников](../sources.md) · [Разбор](../report.md)
