@@ -9,4 +9,14 @@
 | `1473950/1` | 売る · うる | Godan verb with 'ru' ending, transitive verb | `to sell` |
 | `1202440/1` | 開く · ひらく、ヒラく | Godan verb with 'ku' ending, intransitive verb, transitive verb | `to open` |
 
+## Толкование в сравнении слов
+
+**№ 9 · 発売**
+
+はじめて公表する。はじめて開く。\
+**EN** `to make an official announcement for the first time` · `to open for the first time`.
+
+Обе формулировки собраны по частям JMdict. Опоры はじめて, 公表 и 開く даны в таблице выше.
+[日国 第二版, はつ〔字音語素〕](https://japanknowledge.com/psnl/display/?lid=20020362a999JmR8Z6ac)
+
 [Журнал источников](../sources.md) · [Разбор](../report.md)
