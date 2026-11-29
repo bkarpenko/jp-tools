@@ -10,4 +10,14 @@
 | `1365980/1` | 進む · すすむ | Godan verb with 'mu' ending, intransitive verb | `to move forward` |
 | `1598550/1` | 出かける、出掛ける · でかける | Ichidan verb, intransitive verb | `to depart` · `to set out` |
 
+## Толкование в сравнении слов
+
+**№ 2 · 出発**
+
+出かける。いでたつ。\
+**EN** `to depart` / `to set out` [1598550/1] · `to leave` / `to start` [1338230/1].
+
+
+[日国 第二版, はつ〔字音語素〕](https://japanknowledge.com/psnl/display/?lid=20020362a999JmR8Z6ac)
+
 [Журнал источников](../sources.md) · [Разбор](../report.md)
