@@ -5,7 +5,7 @@
 | Запись и чтение | `ent_seq` | Группа `sense` | Дословное английское поле или метка |
 |---|---:|---:|---|
 | 作家（さっか） | 1297510 | 1 | `author`, `writer`, `novelist`, `artist` |
-| 作る（つくる） | 1597890 | 6 | `to create (an artistic work, etc.)`, `to compose` |
+| 作る（つくる） | 1597890 | 1 | `to make` |
 | 家（か） | 2220280 | 1 | `-ist`, `-er`, `suf` |
 | 一（いち） | 1160790 | 1 | `one` |
 | 道（みち） | 1454080 | 7 | `field (e.g. of medicine)`, `subject`, `speciality` |
