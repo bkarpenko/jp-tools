@@ -33,6 +33,8 @@ python tools/jukugo/goshu.py 遭難      шаг 1: 語種 и развилка п
 
 Для экспресс-разбора компаунда `check_glosses.py --express <отчёт.md>` сверяет
 трёхъязычные буквальные суммы с выбранными цитатами и переводами компонентов.
+Отдельно `check_express_answer.py` проверяет [текст для чата](references/express-method.md#проверка-перед-отправкой)
+по списку слов, нужным разделам и сводке.
 
 Статьи разбор достаёт сам — реестр источников и способы доступа
 в `references/web-sources.md`. Обе стороны открываются подпиской Бориса браузерной
@@ -89,6 +91,7 @@ python tools/jukugo/goshu.py 遭難      шаг 1: 語種 и развилка п
 PIPELINE.md                  выбор маршрута, полный разбор и чеклист
 goshu.py                     шаг 1 — 語種 и развилка по BCCWJ
 check_glosses.py             сверка переводов готового разбора с его §6
+check_express_answer.py      проверка структуры ответа в чате
 ru_pass.py                   шаг 11 — лист русской редактуры без английского и вставка
 tests/                       тест сверщика на синтетическом разборе; в пакет не едет
 
@@ -124,6 +127,7 @@ sources/                     исходные страницы источник�
 
 `python build_skill.py jukugo` кладёт в `dist/` то, что перечислено в `skill.json`:
 `PIPELINE.md` (в архиве он ложится как `SKILL.md`), `goshu.py`, `check_glosses.py`,
+`check_express_answer.py`,
 `references/`, `examples/`, `shared/corpus.py` и две
 **производные** таблицы — `compounds` и `compforms`.
 
