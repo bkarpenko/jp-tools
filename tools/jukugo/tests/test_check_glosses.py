@@ -71,6 +71,94 @@ BRANCH_V = GOOD.replace(
     "В отличие от ветки A, сложения в Китае не было; точно так же и запись японская.",
 ).replace("### Матрица прочтений\n\n### Тексты употребления\n\n", "")
 
+EXPRESS_GOOD = """## Композиция
+
+**Буквально** — つくる + 一道を専門とする人
+**EN (JMdict / по частям JMdict):** to make 作 + a person who takes one field as their speciality 家
+**RU:** создавать 作 + человек, который специализируется в одной области 家
+
+**Связное прочтение [вывод]** — 芸術作品をつくることを専門とする人。
+
+- **作（サク）** — 「つくる。こしらえる。わざとする。」
+  **В сумме** — 「つくる」.
+  **EN (JMdict, 1597890, группа 1):** to make
+  **RU:** создавать
+- **家（カ）** — 「一道を専門とする人。それにすぐれている人。行動にある特徴をもつ人。」
+  **В сумме** — 「一道を専門とする人」
+  **EN (по частям JMdict):** a person who takes one field as their speciality
+  **RU:** человек, который специализируется в одной области
+"""
+
+EXPRESS_TIME_BAD = """### Композиция
+
+**Буквально** — ある長さの時 + 範囲
+**EN** — a length of time 時間 + range 帯
+**RU** — отрезок времени 時間 + диапазон 帯
+
+**Связное прочтение [вывод]** — 一日のうちの時間の範囲。
+
+- **時間（ジカン）** — 「時刻と時刻との間。ある長さの時。」
+  **В сумме** — 「ある長さの時」
+  **EN** — a length of time
+  **RU** — отрезок времени
+- **帯（タイ）** — 「おびのような地域。あたり。」
+  **В сумме** — 「範囲」
+  **EN** — range
+  **RU** — диапазон
+
+В определении 周波数帯 встречается 範囲.
+"""
+
+
+class ExpressComposition(unittest.TestCase):
+    def test_exact_fragments_and_translations_pass(self):
+        self.assertEqual(check_glosses.check_express_composition(EXPRESS_GOOD), [])
+
+    def test_parallel_gloss_fails_even_if_repeated_in_all_three_lines(self):
+        errors = check_glosses.check_express_composition(EXPRESS_TIME_BAD)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("«範囲» отсутствует в глоссе 帯", errors[0])
+
+    def test_source_wording_does_not_excuse_different_translations(self):
+        text = EXPRESS_TIME_BAD.replace("範囲", "おびのような地域")
+        text = text.replace("**EN** — range\n", "**EN** — a belt-shaped region\n")
+        text = text.replace("**RU** — диапазон\n", "**RU** — территория в форме полосы\n")
+        errors = check_glosses.check_express_composition(text)
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(any("EN суммы" in error for error in errors))
+        self.assertTrue(any("RU суммы" in error for error in errors))
+
+    def test_missing_component_gloss_is_flagged(self):
+        text = EXPRESS_GOOD.split("  **В сумме** — 「一道を専門とする人」")[0]
+        self.assertTrue(any("у 家 нет фрагмента" in error
+                            for error in check_glosses.check_express_composition(text)))
+
+    def test_pending_literal_allows_a_contextual_reading(self):
+        text = """## Композиция
+
+**Буквально** — сумма не установлена.
+
+**Связное прочтение [вывод]** — 一日のうちの時間の範囲。
+**EN** — A range of time.
+"""
+        self.assertEqual(check_glosses.check_express_composition(text), [])
+
+    def test_variants_are_checked_independently(self):
+        second = EXPRESS_GOOD.split("**Буквально**", 1)[1]
+        text = EXPRESS_GOOD + "\n**Буквально**" + second.replace("つくる +", "芸術作品をつくる +", 1)
+        errors = check_glosses.check_express_composition(text)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("оригинал суммы", errors[0])
+
+    def test_group_checks_compounds_around_a_simple_word(self):
+        first = EXPRESS_GOOD.replace("## Композиция", "### Композиция")
+        simple = "## 帯びる\n\n### Композиция\n\n**Роль знака** — основа おび-.\n"
+        summary = "## Значения 帯 в разобранных употреблениях\n"
+        text = "## 作家\n\n" + first + "\n" + simple + "\n## 時間帯\n\n" + EXPRESS_TIME_BAD + "\n" + summary
+        errors = check_glosses.check_express_composition(text)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("«範囲» отсутствует в глоссе 帯", errors[0])
+
 
 def run(text):
     """Прогнать сверщик по тексту разбора; вернуть (код возврата, вывод)."""

@@ -77,6 +77,7 @@ check_glosses.py — механическая сверка переводов в
 
 ЗАПУСК:
     python3 tools/jukugo/check_glosses.py <путь к разбору>.md
+    python3 tools/jukugo/check_glosses.py --express <путь к разбору>.md
 Код возврата: 0 — чисто, 1 — есть ошибки.
 """
 
@@ -91,6 +92,12 @@ RU_IN_TEXT = re.compile(r"«([^»\n]+)»")
 PAIR_INLINE = re.compile(r'\*"([^"\n]+)"\*\s*/\s*«([^»\n]+)»')
 # Звенья «Связи значений» в текущем и прежнем формате.
 CHAIN_LINK = re.compile(r"^\*\*\d+\.\s*(?:\((?:Китай|Япония)\)|[^*]*:)\*\*")
+EXPRESS_HEADING = re.compile(r"^(#{1,6})\s+(.+)$")
+EXPRESS_LITERAL = re.compile(r"^(?:-\s+)?\*\*Буквально(?: [^*]+)?\*\*\s*—\s*(.+)$")
+EXPRESS_READING = re.compile(r"^(?:-\s+)?\*\*Связное прочтение \[вывод\]\*\*")
+EXPRESS_COMPONENT = re.compile(r"^-\s+\*\*([㐀-鿿々]+)(?=[［（\s*]).*?\*\*\s*—\s*「([^」]+)」")
+EXPRESS_SELECTED = re.compile(r"^\*\*В сумме\*\*\s*—\s*「([^」]+)」[。.]?$")
+EXPRESS_PENDING = "сумма не установлена."
 
 
 def norm(s: str) -> str:
@@ -100,6 +107,94 @@ def norm(s: str) -> str:
     s = s.replace("**", "").replace("*", "")
     s = re.sub(r"\s+", " ", s).strip()
     return s
+
+
+def express_translation(line, language):
+    match = re.fullmatch(rf"\*\*{language}(?: \([^\n]*?\))?(?::)?\*\*\s*(?:—\s*)?(.+)",
+                         line.strip().rstrip("\\").rstrip())
+    return match.group(1).strip() if match else ""
+
+
+def check_express_composition(text):
+    """Сверить строки суммы с цитатами и переводами каждого компонента."""
+    section_level = None
+    blocks = []
+    current = None
+    for number, line in enumerate(text.splitlines(), 1):
+        line = line.strip().rstrip("\\").rstrip()
+        heading = EXPRESS_HEADING.fullmatch(line)
+        if heading:
+            depth, title = heading.groups()
+            if section_level is not None and len(depth) <= section_level:
+                section_level = current = None
+            if title == "Композиция":
+                section_level = len(depth)
+        if section_level is None:
+            continue
+        literal = EXPRESS_LITERAL.fullmatch(line)
+        if literal:
+            current = (number, literal.group(1), [])
+            blocks.append(current)
+        elif current is not None and line:
+            current[2].append(line)
+
+    if not blocks:
+        return ["В разделе «Композиция» нет строки «Буквально»."]
+
+    errors = []
+    for number, original, lines in blocks:
+        if original == EXPRESS_PENDING:
+            if not lines or not EXPRESS_READING.match(lines[0]):
+                errors.append(f"стр. {number}: после открытой суммы укажи связное прочтение.")
+            continue
+        if len(lines) < 3 or not EXPRESS_READING.match(lines[2]):
+            errors.append(f"стр. {number}: у суммы нужны строки EN и RU и затем связное прочтение.")
+            continue
+        actual = (original, express_translation(lines[0], "EN"), express_translation(lines[1], "RU"))
+        expected = ([], [], [])
+        component = None
+        for index, line in enumerate(lines[3:], 3):
+            source = EXPRESS_COMPONENT.match(line)
+            if source:
+                if component is not None:
+                    errors.append(f"стр. {number}: у {component[0]} нет фрагмента «В сумме».")
+                component = source.groups()
+                continue
+            selected = EXPRESS_SELECTED.fullmatch(line)
+            if selected is None or component is None:
+                continue
+            sign, gloss = component
+            component = None
+            phrase = selected.group(1).rstrip("。")
+            if not phrase or phrase not in gloss:
+                errors.append(f"стр. {number}: выбранное «{phrase}» отсутствует в глоссе {sign} «{gloss}».")
+            en = express_translation(lines[index + 1], "EN") if index + 1 < len(lines) else ""
+            ru = express_translation(lines[index + 2], "RU") if index + 2 < len(lines) else ""
+            if not en or not ru:
+                errors.append(f"стр. {number}: для «В сумме» у {sign} нужны переводы EN и RU.")
+            expected[0].append(phrase)
+            expected[1].append(f"{en} {sign}")
+            expected[2].append(f"{ru} {sign}")
+        if component is not None:
+            errors.append(f"стр. {number}: у {component[0]} нет фрагмента «В сумме».")
+        if not expected[0]:
+            errors.append(f"стр. {number}: у суммы нет цитат компонентов с пометкой «В сумме».")
+            continue
+        for language, value, parts in zip(("оригинал", "EN", "RU"), actual, expected):
+            required = " + ".join(parts)
+            if value != required:
+                errors.append(f"стр. {number}: {language} суммы «{value}» расходится с «{required}».")
+    return errors
+
+
+def main_express(path):
+    with open(path, encoding="utf-8") as file:
+        errors = check_express_composition(file.read())
+    for error in errors:
+        print(f"[EXPRESS] {error}")
+    if not errors:
+        print("Экспресс-разбор: буквальные суммы сверены.")
+    return int(bool(errors))
 
 
 def split_body_and_table(text):
@@ -458,7 +553,9 @@ def main(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print("usage: check_glosses.py <разбор>.md")
-        sys.exit(2)
-    sys.exit(main(sys.argv[1]))
+    if len(sys.argv) == 2:
+        sys.exit(main(sys.argv[1]))
+    if len(sys.argv) == 3 and sys.argv[1] == "--express":
+        sys.exit(main_express(sys.argv[2]))
+    print("usage: check_glosses.py [--express] <разбор>.md")
+    sys.exit(2)
