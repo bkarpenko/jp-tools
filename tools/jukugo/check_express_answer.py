@@ -23,6 +23,14 @@ VALUE_BLOCK = re.compile(r"^\*\*(Толкование|Пример)(?:\s*\[[^]]+
 COMPOSITION_BLOCK = re.compile(
     r"^\*\*(Буквально(?: [^*]+)?|Роль знака|Сокращение|Глосса знака|Открыто)\*\*"
 )
+TYPE_CODE = re.compile(r"(?<![\w-])[234]-\d+(?![\w-])")
+SCHEMA_TYPE_ROW = re.compile(
+    r"^\|\s*([234]-\d+)\s*\|[^|\n]*\|\s*([^|\n]+?)\s*\|",
+    re.MULTILINE,
+)
+SCHEMA_TYPE_NAMES = dict(SCHEMA_TYPE_ROW.findall(
+    Path(__file__).with_name("references").joinpath("SCHEMA.md").read_text(encoding="utf-8")
+))
 
 
 def heading_blocks(lines, level):
@@ -83,6 +91,15 @@ def validate_section(word, section, body):
         if section in SECTIONS[2:4] and not any(kind == "Толкование" for _, kind in value_blocks):
             if not any(line.startswith("**Открыто**") for line in lines):
                 errors.append(f"{label}: укажи толкование с примером или явно обозначь пробел.")
+    if section == "Тип связи":
+        # Адрес ссылки может содержать код типа, даже когда его нет в тексте.
+        text = re.sub(r"\]\([^\n)]*\)", "]", "\n".join(lines)).casefold()
+        for code in dict.fromkeys(TYPE_CODE.findall(text)):
+            name = SCHEMA_TYPE_NAMES.get(code)
+            if name and name.casefold() not in text:
+                errors.append(f"{label}: для {code} укажи русское название «{name}».")
+        if not errors and not re.search(r"[а-яё]", text):
+            errors.append(f"{label}: назови тип связи или опиши отношение по-русски.")
     return errors
 
 

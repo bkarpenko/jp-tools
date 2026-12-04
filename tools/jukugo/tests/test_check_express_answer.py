@@ -92,6 +92,24 @@ class ExpressAnswer(unittest.TestCase):
     def test_single_word_needs_no_summary(self):
         self.assertEqual(validate_answer(word_block("治る（なおる）", group=False), ("治る",)), [])
 
+    def test_connection_type_codes_require_the_corresponding_russian_names(self):
+        answer = word_block("手頃（てごろ）", sections=("Тип связи",), group=False)
+        name = "Определяющее и определяемое"
+        for body, missing in (
+            ("**2-4, 修飾・被修飾.** 頃 задаёт размер.", [name]),
+            (f"**{name}** (2-4, 修飾・被修飾).", []),
+            (f"**{name}** (2-4). Возможен также 2-8.", ["С суффиксом"]),
+            (f"**{name}** (2-4). [Схема](SCHEMA.md#2-8)", []),
+            ("修飾・被修飾", ["по-русски"]),
+            ("Точный тип остаётся открытым.", []),
+        ):
+            with self.subTest(body=body):
+                draft = answer.replace(SECTION_CONTENT["Тип связи"], body)
+                errors = validate_answer(draft, ("手頃",), ("Тип связи",))
+                self.assertEqual(len(errors), len(missing))
+                for part in missing:
+                    self.assertTrue(any(part in error for error in errors))
+
     def test_chat_draft_runs_literal_sum_check(self):
         answer = "# 作家（さっか）\n\n" + EXPRESS_GOOD.replace(
             "専門とする人。\n", "専門とする人。\n**EN** — An artistic creator.\n**RU** — Создатель произведений.\n",
