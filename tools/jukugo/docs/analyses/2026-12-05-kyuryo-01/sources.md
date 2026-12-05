@@ -1,0 +1,17 @@
+# Источники разбора 給料（きゅうりょう）
+
+- BCCWJ-01 · 2026-12-05T16:24:13+00:00 · `python tools/jukugo/goshu.py 給料` · чтение, 語種, часть речи. [Вывод](sources/bccwj.txt)
+- JK-00 · 2026-12-05T16:23:58+00:00–16:24:02 UTC · [форма входа](https://auth.japanknowledge.com/auth/login/login/jk_personal/) · Chromium, Playwright, `launch_persistent_context` с временным профилем. Вход из переменных среды успешен. [Индивидуальный поиск](https://japanknowledge.com/psnl/search/nikkoku/)
+- Q01 · 2026-12-05T16:24:03+00:00 · 日国 第二版, 個別検索, 見出し / 完全一致, `給料` · 1 заголовок. [Форма поиска](https://japanknowledge.com/psnl/search/nikkoku/)
+- J01 · 2026-12-05T16:24:05+00:00 · 日国 第二版, きゅう‐りょう【給料】, 解説・用例 № 1–3 · Учебное содержание и его получатель, заработная плата, базовый оклад. [Статья](https://japanknowledge.com/psnl/display/?lid=2002011e79a2NSnAy20l) · [Выдержки](sources/jp.md#j01)
+- Q02 · 2026-12-05T16:24:09+00:00 · 日国 第二版, 個別検索, 見出し / 完全一致, `きゅう` · открыта статья 字音語素. [Форма поиска](https://japanknowledge.com/psnl/search/nikkoku/)
+- J02 · 2026-12-05T16:24:10+00:00 · 日国 第二版, きゅう〔字音語素〕, ８ 合の類, 【給】 № 1–4 · Одно вхождение 給料, под № 3. [Статья](https://japanknowledge.com/psnl/display/?lid=2002011a0ee7ZaxE0r07) · [Выдержки](sources/jp.md#j02)
+- Q03 · 2026-12-05T16:24:15+00:00 · 日国 第二版, 個別検索, 見出し / 完全一致, `りょう` · открыта статья 字音語素. [Форма поиска](https://japanknowledge.com/psnl/search/nikkoku/)
+- J03 · 2026-12-05T16:24:16+00:00 · 日国 第二版, りょう〔字音語素〕, 【料】 № 1–5 · Одно вхождение 給料, под № 4. [Статья](https://japanknowledge.com/psnl/display/?lid=200204688bd4GOCX0EYk) · [Выдержки](sources/jp.md#j03)
+- Q04 · 2026-12-05T16:24:20+00:00 · 日国 第二版, 個別検索, 見出し / 完全一致, `俸給` · 1 заголовок. [Форма поиска](https://japanknowledge.com/psnl/search/nikkoku/)
+- J04 · 2026-12-05T16:24:22+00:00 · 日国 第二版, ほう‐きゅう【俸給】, 解説・用例 · Параллель из группы 給 № 3, словарная отсылка к 給料. [Статья](https://japanknowledge.com/psnl/display/?lid=200203cf9f4fOyo32RE0) · [Выдержки](sources/jp.md#j04)
+- Q05 · 2026-12-05T16:24:26+00:00 · 日国 第二版, 個別検索, 見出し / 完全一致, `料金` · 1 заголовок. [Форма поиска](https://japanknowledge.com/psnl/search/nikkoku/)
+- J05 · 2026-12-05T16:24:27+00:00 · 日国 第二版, りょう‐きん【料金】, 解説・用例 · Параллель под 料 № 4 для платы за пользование или услугу. [Статья](https://japanknowledge.com/psnl/display/?lid=200204693193jW8tjB98) · [Выдержки](sources/jp.md#j05)
+- JK-01 · 2026-12-05T16:24:33+00:00 · выход подтверждён возвратом кнопки входа, временный профиль закрыт и удалён. [Страница после выхода](https://japanknowledge.com/personal/index.html)
+- E01 · 2026-12-05T16:24:35+00:00 · английская XML-выгрузка JMdict, дата 2026-12-05 · скачана в Chromium. Сверены целое слово и глоссы знаков. [Выгрузка](https://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz) · [Выдержки](sources/jmdict.md)
+- T01 · 2026-12-05T16:29:59+00:00 · 東京都公営企業職員の給与の種類及び基準に関する条例, 第三条 · пример для базового оклада из сводной редакции. Две загрузки Chromium вернули HTTP 503. Текст статьи открыт и проверен на официальной странице через веб-инструмент. [東京都例規集](https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00001558.html) · [Выдержка](sources/jp.md#t01)
