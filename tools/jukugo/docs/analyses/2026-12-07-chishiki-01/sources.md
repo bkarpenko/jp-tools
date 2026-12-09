@@ -53,3 +53,17 @@ JapanKnowledge и JMdict открыты в Chromium через Playwright с в�
 | P9 | 2026-12-07T16:39:42+00:00 | [Marxists Internet Archive, 毛泽东《整顿党的作风》](https://www.marxists.org/chinese/maozedong/marxist.org-chinese-mao-19420201.htm) | Сверены дата речи и контекст примера № 4 | [Выдержка](sources/zh-mao-workstyle.md) |
 | P10 | 2026-12-07T16:39:42+00:00 | [Викитека, 《後漢書·馬融列傳》論](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B760%E4%B8%8A) | Проверен контекст 知識 при 識 № 5 и примечание к 識 | [Выдержка](sources/zh-houhanshu-marong.md) |
 | C8 | 2026-12-07T16:43:02+00:00 | [Chinese Dictionary Compendium, выход](https://www.hanyucidian.org/login) | Штатный выход из сессии | — |
+
+## Сводная хронология
+
+Время итоговой сверки 2026-12-09T07:48:32+00:00. J1, P1 и P8 взяты из ранее сохранённых выдержек. Новые обращения сверяют буддийский перевод и словари XIX века.
+
+| ID | Издание и адрес | Результат | Материал |
+|---|---|---|---|
+| H1 | 丁福保『佛學大辭典』, [知識](https://zh.wikisource.org/wiki/佛學大辭典/知識) · [善知識](https://zh.wikisource.org/zh-hant/佛學大辭典/善知識) | Краткое 知識 в значении духовного друга | [Выдержка](sources/buddhist-zhishi.md) |
+| H2 | Encyclopedia of Buddhism, [kalyāṇamitra](https://encyclopediaofbuddhism.org/wiki/Kaly%C4%81%E1%B9%87amitra) | Санскритский термин и перевод 善知識 | [Выдержка](sources/buddhist-zhishi.md) |
+| H3 | Хэпбёрн, 『和英語林集成』, [скан первого издания, с. 42](https://archive.org/details/japaneseenglishd00hepb/page/n59/mode/1up) · [описание издания](https://mgda.meijigakuin.ac.jp/waei/kaisetsu/teisai.html) | 知識 с буддийской пометой, 1867 | [Выдержка](sources/hepburn-1867.md) |
+| H4 | Лобшайд, 『英華字典』, [том III, с. 1080](https://archive.org/download/lobscheid-english-and-chinese-dictionary-1866-69-volumes-1-4/Lobscheid%2C%20English%20and%20Chinese%20dictionary%20%281866-69%29%20-%20Volume%203%2C%20I-Q.pdf#page=109) | 知識 под *Knowledge*, 1868. Сверены титульный лист и печатная строка | [Выдержка](sources/lobscheid-1868.md) |
+| H5 | 方维规, [《“Intellectual”的中国版本》, с. 11–12](https://sciea.org/wp-content/uploads/2010/09/September27-28-19.pdf#page=11) | Сопоставлены версии о происхождении переводного значения | [Выдержка](sources/fang-intellectual.md) |
+| H6 | 梁啟超, 『新民說』, [§ 13 論合群](https://zh.wikisource.org/wiki/新民說/第十三節) · [даты серии](https://zh.wikisource.org/wiki/新民說) | Современное именное 知識 в китайском контексте, 1902–1906 | [Выдержка](sources/liang-xinmin.md) |
+| H7 | Медхёрст, англо-китайский словарь, [том I, 1847](https://archive.org/details/india.history.resource.53210) · [том II, 1848](https://archive.org/details/englishandchine00medhgoog) | Доступная копия тома I заканчивается в разделе J, а том II начинается на L. Предполагаемая статья *Knowledge* оставлена открытой | — |
