@@ -1,6 +1,10 @@
 """Регрессии на подмену ответа в чате отчётом о завершении работы."""
 
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from test_check_glosses import EXPRESS_GOOD
 
@@ -31,6 +35,8 @@ VALUE = r"""**Толкование** — 「病気がなおる。」\
 **RU** — Травма заживает.
 """
 SECTION_CONTENT = {
+    "Общее резюме": "治る обозначает выздоровление.",
+    "Значение": VALUE.split("\n\n", 1)[0],
     "Тип происхождения слова": "和語.",
     "Место сложения": "Япония.",
     "Старшее значение": VALUE,
@@ -91,6 +97,19 @@ class ExpressAnswer(unittest.TestCase):
 
     def test_single_word_needs_no_summary(self):
         self.assertEqual(validate_answer(word_block("治る（なおる）", group=False), ("治る",)), [])
+
+    def test_cli_accepts_the_requested_short_answer_sections(self):
+        sections = ("Общее резюме", "Значение", "Композиция", "Тип связи")
+        answer = word_block("治る（なおる）", sections=sections, group=False)
+        checker = Path(__file__).resolve().parents[1] / "check_express_answer.py"
+        with tempfile.TemporaryDirectory() as temp:
+            draft = Path(temp) / "answer.md"
+            draft.write_text(answer, encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(checker), str(draft), "--words", "治る", "--sections", *sections],
+                capture_output=True, text=True,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
     def test_connection_type_codes_require_the_corresponding_russian_names(self):
         answer = word_block("手頃（てごろ）", sections=("Тип связи",), group=False)

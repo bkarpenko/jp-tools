@@ -165,7 +165,8 @@ def main():
     summary = parser.add_mutually_exclusive_group()
     summary.add_argument("--kanji", nargs="+", help="Целевой кандзи или несколько знаков для сводки.")
     summary.add_argument("--no-summary", action="store_true", help="Пользователь исключил сводку.")
-    parser.add_argument("--sections", nargs="+", choices=SECTIONS, default=SECTIONS,
+    parser.add_argument("--sections", nargs="+",
+                        choices=(*SECTIONS, "Общее резюме", "Значение"), default=SECTIONS,
                         help="Разделы, которые пользователь запросил явно.")
     args = parser.parse_args()
     kanji = () if args.no_summary or len(args.words) == 1 else args.kanji or common_kanji(args.words)
